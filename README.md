@@ -2,9 +2,15 @@
 
 ```sh
 brew tap bobcatsfan33/pharos
+brew trust bobcatsfan33/pharos
 brew install pharos
 pharos init && pharos demo
 ```
+
+Homebrew 7 treats third-party taps as untrusted until you say otherwise. `brew install` will
+warn and proceed without the trust step; `brew audit` refuses outright. Trusting a whole tap
+covers its current and future formulae, so `brew trust --formula bobcatsfan33/pharos/pharos`
+is the narrower option if you prefer it.
 
 Installs the `pharos` executable that
 [Bobcatsfan33/Pharos](https://github.com/Bobcatsfan33/Pharos) attaches to each `v*` GitHub
